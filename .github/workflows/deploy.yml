@@ -1,0 +1,57 @@
+# Place at .github/workflows/deploy.yml in lstrgar.github.io
+# Publishes the repo as-is, except that each folder in projects/ is served
+# from the site root: projects/eldir/ -> lukestrgar.com/eldir/
+name: Deploy site
+
+on:
+  push:
+    branches: [main]  # change if your default branch is not "main"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          mkdir _site
+          # copy everything except dotfiles, _site and projects
+          for f in *; do
+            case "$f" in _site|projects) continue ;; esac
+            cp -r "$f" _site/
+          done
+          if [ -d projects ]; then
+            for d in projects/*/; do
+              [ -d "$d" ] || continue
+              name=$(basename "$d")
+              if [ -e "_site/$name" ]; then
+                echo "::error::projects/$name collides with /$name at the repo root"
+                exit 1
+              fi
+              cp -r "$d" "_site/$name"
+            done
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
