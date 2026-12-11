@@ -298,6 +298,74 @@
             }
         }
 
+        /* ========== CITATION ========== */
+        .citation-box {
+            background: var(--bg-warm);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            position: relative;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: transparent;
+            color: var(--text-medium);
+            border: 1px solid var(--border-medium);
+            border-radius: 3px;
+            padding: 0.35rem 0.8rem;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 400;
+            transition: all 0.2s ease;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (hover: hover) {
+            .copy-btn:hover {
+                color: var(--robot-orange);
+                border-color: var(--robot-orange);
+            }
+        }
+
+        .copy-btn:active {
+            color: var(--robot-orange);
+            border-color: var(--robot-orange);
+        }
+
+        .bibtex-code {
+            color: var(--text-dark);
+            white-space: pre;
+            padding-right: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .citation-box {
+                padding: 1.25rem;
+                font-size: 0.75rem;
+            }
+
+            .copy-btn {
+                position: static;
+                display: block;
+                margin-bottom: 1rem;
+                width: 100%;
+            }
+
+            .bibtex-code {
+                padding-right: 0;
+            }
+        }
+
         /* The long figure caption reads better left-aligned */
         .teaser-figure .video-caption {
             text-align: left;
@@ -402,13 +470,13 @@
     <header>
         <div class="header-content">
             <h1><span class="highlight-green">Analytic Policy Gradients</span> for <br><span class="keep-together"><span>Contact-&NoBreak;Rich</span> <span>Loco-&NoBreak;Manipulation</span></span> <br>in <span class="highlight-orange">Soft Robots</span></h1>
-            <p class="venue">Under review, 2026</p>
+            <p class="venue">arXiv preprint, 2026</p>
             <p class="authors">Luke Strgar, Sam Kriegman</p>
             <p class="affiliation">Northwestern University</p>
             <div class="paper-links">
-                <a href="./assets/preprint.pdf" class="btn btn-secondary" target="_blank">Paper (preprint)</a>
+                <a href="https://arxiv.org/abs/2612.15864" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a>
                 <span class="btn btn-secondary btn-inactive" aria-disabled="true">Code (coming soon)</span>
-                <span class="btn btn-secondary btn-inactive" aria-disabled="true">Citation</span>
+                <a href="#citation" class="btn btn-secondary">Citation</a>
             </div>
         </div>
     </header>
@@ -455,6 +523,39 @@
                 </div>
             </div>
         </section>
+
+        <!-- Citation -->
+        <section id="citation">
+            <h2>Citation</h2>
+            <div class="section-content">
+                <div class="citation-box">
+                    <button class="copy-btn" onclick="copyBibtex()">Copy</button>
+                    <pre class="bibtex-code" id="bibtex">@misc{strgar2026apg,
+  title={Analytic policy gradients for contact-rich loco-manipulation in soft robots},
+  author={Luke Strgar and Sam Kriegman},
+  year={2026},
+  eprint={2612.15864},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.15864}
+}</pre>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <script>
+        function copyBibtex() {
+            const bibtexText = document.getElementById('bibtex').textContent;
+            navigator.clipboard.writeText(bibtexText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
