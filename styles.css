@@ -194,7 +194,6 @@ section h2 {
     }
 }
 
-
 .social-links {
     display: flex;
     gap: 1.5rem;
@@ -412,57 +411,6 @@ section h2 {
 
 .news-content a:active {
     text-decoration: underline;
-}
-
-/* Talks Section */
-.talk-item {
-    margin-bottom: 1.75rem;
-    padding-bottom: 1.75rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.talk-item:last-child {
-    border-bottom: none;
-}
-
-.talk-title {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: 0.5rem;
-}
-
-.talk-venue {
-    color: var(--text-light);
-    margin-bottom: 0.25rem;
-    font-size: 0.95rem;
-}
-
-.talk-date {
-    color: var(--text-light);
-    font-size: 0.9rem;
-}
-
-/* Teaching Section */
-.teaching-item {
-    margin-bottom: 1.5rem;
-}
-
-.teaching-item h3 {
-    font-size: 1.05rem;
-    color: var(--text-color);
-    margin-bottom: 0.5rem;
-}
-
-.teaching-role {
-    color: var(--text-light);
-    font-size: 0.95rem;
-    margin-bottom: 0.25rem;
-}
-
-.teaching-semester {
-    color: var(--text-light);
-    font-size: 0.9rem;
 }
 
 /* Footer */

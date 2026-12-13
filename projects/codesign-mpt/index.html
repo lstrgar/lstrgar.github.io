@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accelerated Co-Design of Robots Through Morphological Pretraining</title>
+    <meta name="description" content="A universal, morphology-agnostic controller pretrained through differentiable simulation enables zero-shot evolution of diverse, high-performing robot designs.">
+    <link rel="canonical" href="https://lukestrgar.com/codesign-mpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Luke Strgar">
+    <meta property="og:title" content="Accelerated Co-Design of Robots Through Morphological Pretraining">
+    <meta property="og:description" content="A universal, morphology-agnostic controller pretrained through differentiable simulation enables zero-shot evolution of diverse, high-performing robot designs.">
+    <meta property="og:url" content="https://lukestrgar.com/codesign-mpt/">
+    <meta property="og:image" content="https://lukestrgar.com/codesign-mpt/assets/og.jpg">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1364">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
@@ -84,16 +95,8 @@
             color: var(--warm-orange);
         }
         
-        .highlight-green {
-            color: var(--accent-green);
-        }
-        
         .mobile-only {
             display: none;
-        }
-        
-        .desktop-br {
-            display: inline;
         }
         
         .desktop-only {
@@ -147,24 +150,6 @@
             border-radius: 3px;
             outline: none;
             -webkit-tap-highlight-color: transparent;
-        }
-        
-        .btn-primary {
-            background: var(--primary-color);
-            color: white;
-            border: 1px solid var(--primary-color);
-        }
-        
-        @media (hover: hover) {
-            .btn-primary:hover {
-                background: var(--robot-teal);
-                border-color: var(--robot-teal);
-            }
-        }
-        
-        .btn-primary:active {
-            background: var(--robot-teal);
-            border-color: var(--robot-teal);
         }
         
         .btn-secondary {
@@ -289,21 +274,6 @@
             border: 0;
         }
         
-        .video-placeholder {
-            color: var(--text-light);
-            font-family: var(--font-sans);
-            font-size: 0.875rem;
-            text-align: center;
-            padding: 2rem;
-        }
-        
-        .video-caption {
-            font-family: var(--font-serif);
-            font-size: 0.95rem;
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-        
         /* ========== CITATION ========== */
         .citation-box {
             background: var(--bg-warm);
@@ -395,10 +365,6 @@
                 display: inline;
             }
             
-            .desktop-br {
-                display: none;
-            }
-            
             .desktop-only {
                 display: none;
             }
@@ -441,10 +407,6 @@
             
             .abstract-text {
                 text-align: left;
-            }
-            
-            .video-caption {
-                font-size: 0.9rem;
             }
             
             .citation-box {
